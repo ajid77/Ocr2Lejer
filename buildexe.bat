@@ -1,22 +1,23 @@
 @echo off
-title Bina EXE - Sistem Automasi Dokumen PDF Ke Lejer v3.4.0 (Ocr2Lejer)
+title Bina EXE - Sistem Automasi Dokumen PDF Ke Lejer v3.5.0 (Ocr2Lejer)
 cd /d "%~dp0"
 
 echo ========================================================
-echo   MEMBINA FAIL EXE UNTUK VERSI 3.4.0 (Ocr2Lejer)
+echo   MEMBINA FAIL EXE UNTUK VERSI 3.5.0 (Ocr2Lejer)
 echo   Folder Kerja: %CD%
 echo ========================================================
 echo.
 
 set "ENTRY_PY="
-if exist "ocr2lejer_app_v3_4_0.py" set "ENTRY_PY=ocr2lejer_app_v3_4_0.py"
+if exist "ocr2lejer_app_v3_5_0.py" set "ENTRY_PY=ocr2lejer_app_v3_5_0.py"
+if not defined ENTRY_PY if exist "ocr2lejer_app_v3_4_0.py" set "ENTRY_PY=ocr2lejer_app_v3_4_0.py"
 if not defined ENTRY_PY if exist "ocr2lejer_app_v3_3_3.py" set "ENTRY_PY=ocr2lejer_app_v3_3_3.py"
 if not defined ENTRY_PY if exist "ocr2lejer_app_v3_3_2.py" set "ENTRY_PY=ocr2lejer_app_v3_3_2.py"
 if not defined ENTRY_PY if exist "ocr2lejer_app_v3_3_1.py" set "ENTRY_PY=ocr2lejer_app_v3_3_1.py"
 if not defined ENTRY_PY if exist "ocr2lejer_app_v3_3_0.py" set "ENTRY_PY=ocr2lejer_app_v3_3_0.py"
 
 if not defined ENTRY_PY (
-    echo [RALAT] Fail ocr2lejer_app_v3_4_0.py tidak dijumpai dalam folder ini!
+    echo [RALAT] Fail ocr2lejer_app_v3_5_0.py tidak dijumpai dalam folder ini!
     echo Sila pastikan fail sumber berada di %CD%.
     pause
     exit /b 1
@@ -55,9 +56,11 @@ if exist "%CD%\CatRunning.gif" (
     )
 )
 
+set "EXCLUDE_FLAGS=--exclude-module pandas --exclude-module numpy --exclude-module scipy --exclude-module matplotlib --exclude-module pytest --exclude-module IPython"
+
 echo.
-echo [PROSES] Menjana Ocr2Lejer_v3.4.0.exe...
-python -m PyInstaller --noconfirm --onefile --windowed --name "Ocr2Lejer_v3.4.0" %TESS_FLAG% %GIF_FLAG% "%ENTRY_PY%"
+echo [PROSES] Menjana Ocr2Lejer_v3.5.0.exe...
+python -m PyInstaller --noconfirm --clean --onefile --windowed --name "Ocr2Lejer_v3.5.0" %EXCLUDE_FLAGS% %TESS_FLAG% %GIF_FLAG% "%ENTRY_PY%"
 
 if errorlevel 1 (
     echo.
@@ -66,13 +69,13 @@ if errorlevel 1 (
     exit /b 1
 )
 
-if exist "dist\Ocr2Lejer_v3.4.0.exe" (
-    copy /y "dist\Ocr2Lejer_v3.4.0.exe" "%CD%\Ocr2Lejer_v3.4.0.exe" >nul
+if exist "dist\Ocr2Lejer_v3.5.0.exe" (
+    copy /y "dist\Ocr2Lejer_v3.5.0.exe" "%CD%\Ocr2Lejer_v3.5.0.exe" >nul
 )
 
 echo.
 echo ========================================================
 echo   BERJAYA! Fail EXE telah sedia di:
-echo   %CD%\Ocr2Lejer_v3.4.0.exe
+echo   %CD%\Ocr2Lejer_v3.5.0.exe
 echo ========================================================
 pause
